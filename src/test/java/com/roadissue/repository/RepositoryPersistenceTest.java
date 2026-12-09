@@ -75,7 +75,7 @@ class RepositoryPersistenceTest {
                 "INSERT INTO \"user\" (username, password) VALUES (?, ?)",
                 "phase2-check", "duplicate"))
                 .isInstanceOf(DataAccessException.class);
-        assertThat(issueRepository.findByReporter_IdOrderByCreatedAtDesc(savedUser.getId()))
+        assertThat(issueRepository.findByReporter_UsernameOrderByCreatedAtDesc(savedUser.getUsername()))
                 .extracting(Issue::getId)
                 .containsExactly(savedIssue.getId());
 

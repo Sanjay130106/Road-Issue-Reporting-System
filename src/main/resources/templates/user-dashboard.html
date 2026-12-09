@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your issues | RoadWatch</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+  <div th:replace="~{fragments/navigation :: navigation}"></div>
+  <main>
+    <div class="page-heading">
+      <div><h1>Your issues</h1><p>Reports you have submitted, newest first.</p></div>
+      <a class="button" th:href="@{/report}">Report a new issue</a>
+    </div>
+    <p class="notice success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="notice error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+    <p th:if="${#lists.isEmpty(issues)}" class="empty-state">You have not reported any issues yet.</p>
+    <section class="issue-list" th:unless="${#lists.isEmpty(issues)}">
+      <article class="issue-card" th:each="issue : ${issues}">
+        <div class="issue-heading">
+          <h2 th:text="${issue.title}">Issue title</h2>
+          <span class="status-tag" th:text="${issue.status}">Pending</span>
+        </div>
+        <p class="location"><strong>Area:</strong> <span th:text="${issue.area}"></span>
+          <span class="separator">·</span><strong>Address:</strong> <span th:text="${issue.address}"></span></p>
+        <p class="description" th:text="${issue.description}"></p>
+        <img class="issue-photo" th:if="${issue.photo}"
+             th:src="@{/uploads/{filename}(filename=${#strings.substringAfter(issue.photo, 'uploads/')})}"
+             alt="Photo attached to this issue">
+        <small>Reported <time th:text="${issue.createdAt}"></time></small>
+      </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>

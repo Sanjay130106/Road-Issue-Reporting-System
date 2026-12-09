@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Register | RoadWatch</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
-  <main>
-    <h1>RoadWatch</h1>
+  <div class="page-shell">
+    <div th:replace="~{fragments/navigation :: navigation}"></div>
+    <main class="form-page">
     <h2>Create Account</h2>
 
     <p role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></p>
@@ -23,6 +25,7 @@
     </form>
 
     <p>Already have an account? <a th:href="@{/login}">Login</a></p>
-  </main>
+    </main>
+  </div>
 </body>
 </html>

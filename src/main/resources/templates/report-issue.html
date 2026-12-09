@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report an issue | RoadWatch</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+  <div th:replace="~{fragments/navigation :: navigation}"></div>
+  <main class="form-page">
+    <h1>Report a roadside issue</h1>
+    <p>Fields marked required must be completed.</p>
+    <p class="notice error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+    <form class="form-card" th:action="@{/report}" th:object="${issueRequest}" method="post" enctype="multipart/form-data">
+      <label for="title">Title</label>
+      <input id="title" th:field="*{title}" maxlength="150" required>
+
+      <label for="area">Area</label>
+      <input id="area" th:field="*{area}" maxlength="100" required>
+
+      <label for="address">Address</label>
+      <input id="address" th:field="*{address}" maxlength="255" required>
+
+      <label for="description">Description</label>
+      <textarea id="description" th:field="*{description}" rows="5" required></textarea>
+
+      <label for="photo">Photo <span class="muted">(optional; PNG, JPG, JPEG or GIF, up to 10 MB)</span></label>
+      <input id="photo" name="photo" type="file" accept="image/png,image/jpeg,image/gif,.png,.jpg,.jpeg,.gif">
+
+      <button class="button" type="submit">Submit issue</button>
+    </form>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All issues | RoadWatch Admin</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+  <div th:replace="~{fragments/navigation :: navigation}"></div>
+  <main>
+    <div class="page-heading">
+      <div><h1>All reports</h1><p>Review and update reports, newest first.</p></div>
+    </div>
+    <p class="notice success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="notice error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <form class="filter-bar" th:action="@{/admin/dashboard}" method="get">
+      <label for="areaFilter">Area</label>
+      <input id="areaFilter" name="area" th:value="${selectedArea}" placeholder="Search area">
+      <label for="statusFilter">Status</label>
+      <select id="statusFilter" name="status">
+        <option value="">All statuses</option>
+        <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"
+                th:selected="${status == selectedStatus}"></option>
+      </select>
+      <button class="button" type="submit">Filter</button>
+      <a class="button secondary" th:href="@{/admin/dashboard}">Clear</a>
+    </form>
+
+    <p th:if="${#lists.isEmpty(issues)}" class="empty-state">No reports match these filters.</p>
+    <section class="issue-list" th:unless="${#lists.isEmpty(issues)}">
+      <article class="issue-card" th:each="issue : ${issues}">
+        <div class="issue-heading">
+          <h2><span th:text="${issue.title}"></span> <small th:text="|#${issue.id}|"></small></h2>
+          <span class="status-tag" th:text="${issue.status}"></span>
+        </div>
+        <p class="location"><strong>Reporter:</strong> <span th:text="${issue.reporter.username}"></span>
+          <span class="separator">·</span><strong>Area:</strong> <span th:text="${issue.area}"></span>
+          <span class="separator">·</span><strong>Address:</strong> <span th:text="${issue.address}"></span></p>
+        <p class="description" th:text="${issue.description}"></p>
+        <img class="issue-photo" th:if="${issue.photo}"
+             th:src="@{/uploads/{filename}(filename=${#strings.substringAfter(issue.photo, 'uploads/')})}"
+             alt="Photo attached to this issue">
+        <div class="status-update">
+          <form th:action="@{/admin/issues/{id}/status(id=${issue.id})}" method="post">
+            <label th:for="|status-${issue.id}|">Update status</label>
+            <select th:id="|status-${issue.id}|" name="status">
+              <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"
+                      th:selected="${status == issue.status}"></option>
+            </select>
+            <button class="button small" type="submit">Save</button>
+          </form>
+        </div>
+        <small>Created <time th:text="${issue.createdAt}"></time>
+          <span class="separator">·</span>Updated <time th:text="${issue.updatedAt}"></time></small>
+      </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navigation" class="navigation">
+  <a class="brand" th:href="@{/}">RoadWatch</a>
+  <div class="navigation-links">
+    <a th:if="${authenticated}" th:href="@{/dashboard}">Dashboard</a>
+    <a th:if="${authenticated}" th:href="@{/report}">Report an issue</a>
+    <a th:if="${administrator}" th:href="@{/admin/dashboard}">Admin</a>
+    <a th:if="${!authenticated}" th:href="@{/login}">Login</a>
+    <a th:if="${!authenticated}" th:href="@{/register}">Register</a>
+    <form th:if="${authenticated}" th:action="@{/logout}" method="post">
+      <button class="link-button" type="submit">Logout</button>
+    </form>
+  </div>
+</nav>
+</body>
+</html>

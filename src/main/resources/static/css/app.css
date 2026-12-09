@@ -1,0 +1,43 @@
+:root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #182230; background: #f4f6f9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page-shell { max-width: 1000px; margin: 0 auto; padding: 0 1rem 3rem; }
+.navigation { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #d8dee8; }
+.brand { font-size: 1.2rem; font-weight: 750; }
+.navigation-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.navigation-links form { margin: 0; }
+a { color: #1557a0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+main { padding-top: 1.5rem; }
+.page-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: .35rem; }
+.page-heading p, .muted, .empty-state { color: #596579; }
+.issue-list { display: grid; gap: 1rem; }
+.issue-card, .form-card, .filter-bar { background: #fff; border: 1px solid #dce2ea; border-radius: 12px; padding: 1.1rem; }
+.issue-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.issue-heading h2 { margin-bottom: .5rem; }
+.issue-heading h2 small { color: #6a7483; font-size: .8rem; }
+.status-tag { white-space: nowrap; border-radius: 999px; background: #edf2f7; padding: .3rem .65rem; font-size: .85rem; }
+.location, .description { line-height: 1.5; }
+.separator { color: #9099a7; padding: 0 .3rem; }
+.issue-photo { display: block; max-width: min(100%, 520px); max-height: 360px; object-fit: contain; margin: .8rem 0; border: 1px solid #dce2ea; border-radius: 8px; }
+.button, button { display: inline-block; border: 1px solid #174f8e; border-radius: 7px; padding: .55rem .85rem; background: #175ca5; color: #fff; cursor: pointer; font: inherit; }
+.button:hover, button:hover { background: #12477f; text-decoration: none; }
+.button.secondary { color: #174f8e; background: #fff; }
+.link-button { border: 0; background: transparent; color: #1557a0; padding: 0; }
+.form-page { max-width: 680px; margin: 0 auto; }
+.form-card { display: grid; gap: .55rem; }
+input, textarea, select { width: 100%; border: 1px solid #b9c3d0; border-radius: 6px; padding: .6rem; font: inherit; margin-bottom: .65rem; background: #fff; }
+input[type=file] { border: 0; padding-left: 0; }
+.filter-bar { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto minmax(140px, .8fr) auto auto; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+.filter-bar input, .filter-bar select { margin: 0; }
+.status-update { margin: .8rem 0; }
+.status-update form { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.status-update select { width: auto; min-width: 150px; margin: 0; }
+.button.small { padding: .4rem .65rem; }
+.notice { padding: .75rem 1rem; border-radius: 7px; }
+.notice.success { background: #e8f6ed; color: #176538; }
+.notice.error { background: #fff0ee; color: #922b21; }
+.empty-state { padding: 1.2rem; background: #fff; border-radius: 8px; }
+@media (max-width: 720px) { .filter-bar { grid-template-columns: 1fr; } .page-heading { align-items: flex-start; flex-direction: column; } }
