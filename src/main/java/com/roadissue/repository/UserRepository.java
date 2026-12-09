@@ -1,0 +1,16 @@
+package com.roadissue.repository;
+
+import com.roadissue.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+/** Database queries for user accounts. */
+public interface UserRepository extends JpaRepository<User, Integer> {
+
+    Optional<User> findByUsername(String username);
+
+    boolean existsByUsername(String username);
+
+    boolean existsByRole(String role);
+}

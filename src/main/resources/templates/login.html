@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | RoadWatch</title>
+</head>
+<body>
+  <main>
+    <h1>RoadWatch</h1>
+    <h2>Login</h2>
+
+    <p role="alert" th:if="${param.error}">Invalid username or password.</p>
+    <p role="status" th:if="${param.logout}">You have been logged out.</p>
+    <p role="status" th:if="${param.registered}">Account created. Please log in.</p>
+
+    <form th:action="@{/login}" method="post">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p>New here? <a th:href="@{/register}">Create an account</a></p>
+    <form th:if="${authenticated}" th:action="@{/logout}" method="post">
+      <button type="submit">Logout</button>
+    </form>
+  </main>
+</body>
+</html>

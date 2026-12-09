@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | RoadWatch</title>
+</head>
+<body>
+  <main>
+    <h1>RoadWatch</h1>
+    <h2>Create Account</h2>
+
+    <p role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <form th:action="@{/register}" th:object="${registrationRequest}" method="post">
+      <label for="username">Username</label>
+      <input id="username" th:field="*{username}" type="text" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" th:field="*{password}" type="password" autocomplete="new-password" required>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account? <a th:href="@{/login}">Login</a></p>
+  </main>
+</body>
+</html>
