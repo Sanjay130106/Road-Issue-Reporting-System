@@ -1,12 +1,13 @@
 package com.roadissue.config;
 
-import com.roadissue.model.User;
-import com.roadissue.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
+import com.roadissue.model.User;
+import com.roadissue.repository.UserRepository;
 
 /** Optionally creates the first administrator from private environment configuration. */
 @Configuration
